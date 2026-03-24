@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何广森 | Guangsen He — Sports Performance & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f7;
+    --bg-card: #ffffff;
+    --ink: #1c1c1c;
+    --ink-soft: #444;
+    --ink-muted: #888;
+    --accent: #1e3a5f;
+    --accent-hover: #2c5282;
+    --accent-light: #e8f0fa;
+    --warm: #c9a96e;
+    --warm-light: #f8f3ea;
+    --border: #e2ddd5;
+    --shadow: rgba(0,0,0,0.04);
+    --font-display: 'DM Serif Display', 'Libre Baskerville', serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
+    --max-w: 820px;
+    --section-gap: 72px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent-light); color: var(--accent); }
+
+  /* === Navigation === */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,249,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+  .nav__inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+
+  .nav__logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav__links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav__links a:hover { color: var(--accent); }
+  .nav__links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--warm);
+    transition: width 0.3s;
+  }
+  .nav__links a:hover::after { width: 100%; }
+
+  /* === Hero === */
+  .hero {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 120px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero__greeting {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--warm);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero__name {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5.5vw, 52px);
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 4px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+
+  .hero__name-en {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.45s forwards;
+  }
+
+  .hero__bio {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    max-width: 600px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.55s forwards;
+  }
+
+  .hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.65s forwards;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 5px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.75s forwards;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.25s;
+  }
+  .contact-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* === Sections === */
+  .section {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px var(--section-gap);
+  }
+
+  .section__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--warm);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .section__title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .section__title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 40px; height: 2px;
+    background: var(--warm);
+  }
+
+  /* === Education === */
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 14px;
+    transition: box-shadow 0.3s;
+  }
+  .edu-card:hover { box-shadow: 0 4px 24px var(--shadow); }
+
+  .edu-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .edu-card__school {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .edu-card__date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .edu-card__detail {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .edu-card__thesis {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* === Skills === */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    transition: all 0.3s;
+  }
+  .skill-card:hover {
+    box-shadow: 0 4px 24px var(--shadow);
+    border-color: var(--accent-light);
+  }
+
+  .skill-card__title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .skill-card__text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* Tech pills */
+  .tech-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+  }
+
+  .tech-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tech-row:last-child { margin-bottom: 0; }
+
+  .tech-row__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--warm);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .tech-row__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 12px;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* === Publications === */
+  .pub-group { margin-bottom: 24px; }
+
+  .pub-group__title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pub-group__badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .pub-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    transition: all 0.25s;
+  }
+  .pub-item:hover {
+    box-shadow: 0 2px 16px var(--shadow);
+    border-color: var(--accent-light);
+  }
+
+  .pub-item .me { font-weight: 600; color: var(--ink); }
+  .pub-item .journal { font-style: italic; color: var(--accent); }
+  .pub-item .role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--warm);
+    margin-left: 4px;
+  }
+
+  /* === Certifications === */
+  .cert-list { list-style: none; }
+
+  .cert-list li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cert-list li:last-child { border-bottom: none; }
+
+  .cert-list strong { color: var(--ink); font-weight: 600; }
+
+  .cert-list .location {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* === Awards === */
+  .award-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .award-item:last-child { border-bottom: none; }
+
+  .award-item__text {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .award-item__text strong { color: var(--ink); font-weight: 600; }
+
+  .award-item__date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  /* === Footer === */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .footer a:hover { text-decoration: underline; }
+
+  /* === Animations === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 640px) {
+    .nav__links { gap: 16px; }
+    .nav__links a { font-size: 12px; }
+    .hero { padding-top: 90px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .tech-row { flex-direction: column; gap: 6px; }
+    .tech-row__label { min-width: auto; }
+    .section__title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">G. He</a>
+    <ul class="nav__links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div>
+    <div class="hero__greeting">Sports Performance & Data Science</div>
+    <h1 class="hero__name">何广森</h1>
+    <div class="hero__name-en">Guangsen He</div>
+    <p class="hero__bio">
+      汉阳大学（Hanyang University）体育学博士（硕博连读），研究聚焦于运动表现分析与体育大数据。运用机器学习与统计建模方法，对篮球等竞技项目进行量化分析、比赛预测与球员角色分类。
+    </p>
+    <div class="hero__tags">
+      <span class="tag">运动表现分析</span>
+      <span class="tag">体育大数据</span>
+      <span class="tag">机器学习建模</span>
+      <span class="tag">竞技行为建模</span>
+      <span class="tag">篮球数据科学</span>
+    </div>
+    <div class="hero__contact">
+      <a class="contact-btn" href="mailto:gsh050208@gmail.com">&#9993; gsh050208&#64;gmail.com</a>
+      <a class="contact-btn" href="tel:+821044300108">&#9742; +82-10-4430-0108</a>
+      <a class="contact-btn" href="tel:13703435214">&#9742; 13703435214</a>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="section reveal" id="education">
+  <div class="section__label">01</div>
+  <h2 class="section__title">Education</h2>
+
+  <div class="edu-card">
+    <div class="edu-card__top">
+      <span class="edu-card__school">汉阳大学（Hanyang University）</span>
+      <span class="edu-card__date">2021.03 — 2026.08</span>
+    </div>
+    <div class="edu-card__detail">体育学 · 博士（硕博连读）｜韩国首尔｜导师：李盛鲁（이성노）教授</div>
+    <div class="edu-card__thesis">
+      论文：Development of NBA Lineup Optimization Models Based on Structural Clustering and Matchup Prediction
+    </div>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-card__top">
+      <span class="edu-card__school">海南师范大学</span>
+      <span class="edu-card__date">2015.09 — 2019.06</span>
+    </div>
+    <div class="edu-card__detail">体育教育 · 学士｜中国海口｜教育学学士学位</div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section reveal" id="skills">
+  <div class="section__label">02</div>
+  <h2 class="section__title">Skills & Expertise</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card__title">高级统计建模</div>
+      <div class="skill-card__text">精通结构方程模型（SEM），熟练运用 AMOS 完成路径分析、中介/调节效应检验、验证性因子分析（CFA）。具备多层嵌套数据与潜变量建模实战经验。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card__title">体育大数据分析</div>
+      <div class="skill-card__text">具备数据采集、清洗、建模、可视化全链路科研能力。掌握 Python 数据分析生态（Pandas、Scikit-learn），熟练运用集成学习、聚类等算法进行竞技表现建模与预测。</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card__title">跨学科研究</div>
+      <div class="skill-card__text">运用 Python 爬取 NBA、KBL、FIBA 等赛事数据，完成特征工程后构建机器学习模型，并通过 SHAP 等可解释性方法输出可视化分析报告。</div>
+    </div>
+  </div>
+
+  <div class="tech-section">
+    <div class="tech-row">
+      <span class="tech-row__label">Data</span>
+      <div class="tech-row__pills">
+        <span class="pill">Python</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">NumPy</span>
+        <span class="pill">Scikit-learn</span>
+        <span class="pill">Selenium</span>
+        <span class="pill">BeautifulSoup</span>
+      </div>
+    </div>
+    <div class="tech-row">
+      <span class="tech-row__label">Stats</span>
+      <div class="tech-row__pills">
+        <span class="pill">AMOS</span>
+        <span class="pill">SPSS</span>
+        <span class="pill">R</span>
+        <span class="pill">SEM / CFA</span>
+      </div>
+    </div>
+    <div class="tech-row">
+      <span class="tech-row__label">Viz</span>
+      <div class="tech-row__pills">
+        <span class="pill">Matplotlib</span>
+        <span class="pill">Seaborn</span>
+        <span class="pill">Tableau</span>
+      </div>
+    </div>
+    <div class="tech-row">
+      <span class="tech-row__label">Lang</span>
+      <div class="tech-row__pills">
+        <span class="pill">汉语（母语）</span>
+        <span class="pill">韩语 TOPIK 6级</span>
+        <span class="pill">英语（基础读写）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section class="section reveal" id="publications">
+  <div class="section__label">03</div>
+  <h2 class="section__title">Publications</h2>
+
+  <div class="pub-group">
+    <div class="pub-group__title">SCI 期刊论文 <span class="pub-group__badge">2 篇</span></div>
+    <div class="pub-item">
+      <span class="me">He, G.</span> Stacked ensemble model for NBA game outcome prediction analysis. <span class="journal">Scientific Reports</span>. <span class="role">唯一第一作者</span>
+    </div>
+    <div class="pub-item">
+      <span class="me">He, G.</span> The intervention mechanisms of square dance exercise participation on loneliness and social alienation in elderly cancer patients: A systematic review. <span class="journal">Psycho-Oncologie</span>. <span class="role">第二作者</span>
+    </div>
+  </div>
+
+  <div class="pub-group">
+    <div class="pub-group__title">国际会议论文 <span class="pub-group__badge">1 篇</span></div>
+    <div class="pub-item">
+      <span class="me">He, G.</span> A Hybrid Unsupervised–Supervised Framework for Player Role Classification in the NBA. <span class="journal">Proc. ICSTPA 2025</span>. <span class="role">唯一第一作者</span>
+    </div>
+  </div>
+
+  <div class="pub-group">
+    <div class="pub-group__title">KCI 韩国核心期刊论文 <span class="pub-group__badge">2 篇</span></div>
+    <div class="pub-item">
+      <span class="me">He, G.</span> Comparison of Machine Learning Models through Hyperparameter Optimization and Prediction of KBL Games Using SHAP Analysis. <span class="role">唯一第一作者</span>
+    </div>
+    <div class="pub-item">
+      <span class="me">He, G.</span> Quantile Regression Analysis of Winning Determinants by Team Strength in the FIBA Basketball World Cup. <span class="role">唯一第一作者</span>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section reveal" id="certifications">
+  <div class="section__label">04</div>
+  <h2 class="section__title">Certifications</h2>
+
+  <ul class="cert-list">
+    <li>
+      <span><strong>中级运动表现分析师</strong>（Performance Analyst）资格认证</span>
+      <span class="location">韩国</span>
+    </li>
+    <li>
+      <span><strong>韩国滑雪协会一级教练员</strong>等级资格</span>
+      <span class="location">韩国</span>
+    </li>
+    <li>
+      <span>在韩留学5年，具备跨文化沟通能力，能流畅追踪中、韩双语学术文献</span>
+      <span class="location">国际化背景</span>
+    </li>
+  </ul>
+</section>
+
+<!-- Awards -->
+<section class="section reveal" id="awards">
+  <div class="section__label">05</div>
+  <h2 class="section__title">Honors & Awards</h2>
+
+  <div class="award-item">
+    <div class="award-item__text"><strong>汉阳大学</strong>全额/优秀学生奖学金</div>
+    <div class="award-item__date">2024 — 至今</div>
+  </div>
+  <div class="award-item">
+    <div class="award-item__text"><strong>第二十二届华人运动生理与体适能学者学会</strong> · 最佳论文奖 / 优秀口头报告</div>
+    <div class="award-item__date">2025.09</div>
+  </div>
+  <div class="award-item">
+    <div class="award-item__text"><strong>ICSTPA 2025</strong> 国际体育技术与表现分析会议 · 优秀海报奖</div>
+    <div class="award-item__date">2025.12</div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section reveal" id="contact">
+  <div class="section__label">06</div>
+  <h2 class="section__title">Contact</h2>
+  <p style="font-size:15px; color:var(--ink-soft); max-width:520px; line-height:1.8; margin-bottom:20px;">
+    如果您对我的研究感兴趣，或有学术合作、博士后岗位等方面的机会，欢迎随时联系我。
+  </p>
+  <div style="display:flex; flex-wrap:wrap; gap:12px;">
+    <a class="contact-btn" href="mailto:gsh050208@gmail.com">&#9993; gsh050208&#64;gmail.com</a>
+    <a class="contact-btn" href="tel:+821044300108">&#9742; +82-10-4430-0108</a>
+    <a class="contact-btn" href="tel:13703435214">&#9742; 13703435214</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2026 何广森 Guangsen He · Sports Performance & Data Science</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
